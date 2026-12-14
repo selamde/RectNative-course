@@ -1,18 +1,59 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
-import * as SplashScreen from 'expo-splash-screen';
-import { useColorScheme } from 'react-native';
+// import * as SplashScreen from "expo-splash-screen";
+import { Text, TextInput, TouchableOpacity, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
-import { AnimatedSplashOverlay } from '@/components/animated-icon';
-import AppTabs from '@/components/app-tabs';
+// SplashScreen.preventAutoHideAsync();
 
-SplashScreen.preventAutoHideAsync();
+const properties = [
+  { id: 1, title: "Modern Vila", city: "Addis Ababa", price: "ETB 20,000" },
+  { id: 2, title: "Duplex", city: "Adama", price: "ETB 100,000" },
+  { id: 3, title: "Studio", city: "Bishoftu", price: "ETB 20,000" },
+  { id: 4, title: "Modern Vila", city: "Addis Ababa", price: "ETB 20,000" },
+  { id: 5, title: "Duplex", city: "Adama", price: "ETB 100,000" },
+  { id: 6, title: "Studio", city: "Bishoftu", price: "ETB 20,000" },
+  { id: 7, title: "Modern Vila", city: "Addis Ababa", price: "ETB 20,000" },
+  { id: 8, title: "Duplex", city: "Adama", price: "ETB 100,000" },
+  { id: 9, title: "Studio", city: "Bishoftu", price: "ETB 20,000" },
+  { id: 10, title: "Modern Vila", city: "Addis Ababa", price: "ETB 20,000" },
+  { id: 11, title: "Duplex", city: "Adama", price: "ETB 100,000" },
+  { id: 12, title: "Studio", city: "Bishoftu", price: "ETB 20,000" },
+];
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
+  // const colorScheme = useColorScheme();
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <AnimatedSplashOverlay />
-      <AppTabs />
-    </ThemeProvider>
+    <SafeAreaView style={{ flex: 1, backgroundColor: "#fff" }}>
+      <View
+        style={{
+          padding: 16,
+        }}
+      >
+        <Text>My first React Native app!!</Text>
+        <TextInput
+          placeholder="Search here..."
+          placeholderTextColor="#999"
+          style={{
+            borderWidth: 1,
+            borderColor: "#ddd",
+            borderRadius: 8,
+            padding: 10,
+            marginTop: 12,
+          }}
+        />
+
+        <TouchableOpacity
+          onPress={() => alert("Searching...")}
+          style={{
+            backgroundColor: "#2563EB",
+            padding: 12,
+            borderRadius: 8,
+            marginTop: 10,
+            alignItems: "center",
+          }}
+        >
+          <Text style={{ color: "#fff", fontWeight: "bold" }}>Search</Text>
+        </TouchableOpacity>
+      </View>
+    </SafeAreaView>
   );
 }
