@@ -1,6 +1,13 @@
 // import * as SplashScreen from "expo-splash-screen";
-import { Text, TextInput, TouchableOpacity, View } from "react-native";
+import {
+  FlatList,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import "../global.css";
 
 // SplashScreen.preventAutoHideAsync();
 
@@ -22,7 +29,7 @@ const properties = [
 export default function TabLayout() {
   // const colorScheme = useColorScheme();
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: "#fff" }}>
+    <SafeAreaView className="p-4 bg-green-500">
       <View
         style={{
           padding: 16,
@@ -53,6 +60,26 @@ export default function TabLayout() {
         >
           <Text style={{ color: "#fff", fontWeight: "bold" }}>Search</Text>
         </TouchableOpacity>
+
+        <FlatList
+          data={properties}
+          keyExtractor={(item) => item.id.toString()}
+          contentContainerStyle={{ padding: 16 }}
+          renderItem={({ item }) => (
+            <View
+              style={{
+                backgroundColor: "#f9f9f9",
+                padding: 12,
+                borderRadius: 10,
+                marginBottom: 10,
+              }}
+            >
+              <Text style={{ fontWeight: "bold" }}>{item.title}</Text>
+              <Text style={{ color: "#666" }}>{item.city}</Text>
+              <Text style={{ color: "#2563EB" }}>{item.price}</Text>
+            </View>
+          )}
+        />
       </View>
     </SafeAreaView>
   );
