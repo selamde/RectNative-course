@@ -1,5 +1,6 @@
 import { Text, View } from "react-native";
 
+
 // function getDevMenuHint() {
 //   if (Platform.OS === "web") {
 //     return <ThemedText type="small">use browser devtools</ThemedText>;
@@ -21,11 +22,7 @@ import { Text, View } from "react-native";
 
 export default function HomeScreen() {
   return (
-    <View
-      style={{
-        backgroundColor: "#fff",
-      }}
-    >
+    <View>
       <Text>Hello world</Text>
     </View>
   );

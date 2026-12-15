@@ -1,13 +1,22 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   // NOTE: Update this to include the paths to all files that contain Nativewind classes.
-  content: [
-    "./src/app/**/*.{js, jsx, tsx, ts}",
-    "./src/components/**/*.{js,jsx,ts,tsx}",
-  ],
+  // darkMode: "class",
+  content: ["./app.{js,jsx,tsx,ts}", "./src/**/*.{js,jsx,tsx,ts}"],
   presets: [require("nativewind/preset")],
   theme: {
-    extend: {},
+    extend: {
+      colors: {
+        primary: "#0E4D92",
+        accent: "#F59E0B",
+        card: "#1A1A2E",
+      },
+      fontFamily: {
+        sans: ["Rubik_400Regular"],
+        medium: ["Rubik_500Medium"],
+        bold: ["Rubik_700Bold"],
+      },
+    },
   },
   plugins: [],
 };

@@ -29,13 +29,13 @@ const properties = [
 export default function TabLayout() {
   // const colorScheme = useColorScheme();
   return (
-    <SafeAreaView className="p-4 bg-green-500">
+    <SafeAreaView className="p-4 bg-white flex-1">
       <View
         style={{
           padding: 16,
         }}
       >
-        <Text>My first React Native app!!</Text>
+        <Text>My first React Native App!!</Text>
         <TextInput
           placeholder="Search here..."
           placeholderTextColor="#999"
@@ -46,6 +46,7 @@ export default function TabLayout() {
             padding: 10,
             marginTop: 12,
           }}
+          className="border-1 border-green-400"
         />
 
         <TouchableOpacity
