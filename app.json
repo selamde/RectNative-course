@@ -1,10 +1,10 @@
 {
   "expo": {
-    "name": "React_native",
+    "name": "Ecribb",
     "slug": "React_native",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/icon.png",
+    "icon": "./assets/images/ecribb.png",
     "scheme": "reactnative",
     "userInterfaceStyle": "automatic",
     "ios": {
@@ -29,7 +29,7 @@
         "expo-splash-screen",
         {
           "backgroundColor": "#208AEF",
-          "image": "./assets/images/splash-icon.png",
+          "image": "./assets/images/ecribb.png",
           "imageWidth": 76
         }
       ],
