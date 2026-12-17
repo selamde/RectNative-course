@@ -6,7 +6,7 @@ export default function RootLayout() {
 
   if (!isLoaded) return null;
 
-  if (isSignedIn) return <Redirect href={"/"} />;
+  if (isLoaded && !isSignedIn) return <Redirect href={"/sign-up"} />;
 
   return <Slot />;
 }

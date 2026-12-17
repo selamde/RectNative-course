@@ -1,6 +1,6 @@
 import { useAuth, useClerk, useSignIn } from "@clerk/expo";
 import { Link, useRouter } from "expo-router";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
   ActivityIndicator,
   Image,
@@ -23,11 +23,11 @@ export default function SignIn() {
 
   const loading = fetchStatus === "fetching";
 
-  useEffect(() => {
-    if (isLoaded && isSignedIn) {
-      router.replace("/");
-    }
-  }, [isLoaded, isSignedIn, router]);
+  // useEffect(() => {
+  //   if (isLoaded && isSignedIn) {
+  //     router.replace("/");
+  //   }
+  // }, [isLoaded, isSignedIn, router]);
 
   // if (isLoaded || isSignedIn) {
   //   return null;
