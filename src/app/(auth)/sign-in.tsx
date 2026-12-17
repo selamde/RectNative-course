@@ -1,4 +1,4 @@
-import { useAuth, useSignIn } from "@clerk/expo";
+import { useAuth, useClerk, useSignIn } from "@clerk/expo";
 import { Link, useRouter } from "expo-router";
 import { useEffect, useState } from "react";
 import {
@@ -14,6 +14,7 @@ import {
 export default function SignIn() {
   const { signIn, errors, fetchStatus } = useSignIn();
   const { isSignedIn, isLoaded } = useAuth();
+  const { signOut } = useClerk();
 
   const router = useRouter();
 
@@ -26,29 +27,33 @@ export default function SignIn() {
     if (isLoaded && isSignedIn) {
       router.replace("/");
     }
-  }, [isLoaded, isSignedIn]);
+  }, [isLoaded, isSignedIn, router]);
 
   // if (isLoaded || isSignedIn) {
   //   return null;
   // }
 
   const onSignInPress = async () => {
-    const { error } = await signIn.password({
-      emailAddress: email,
-      password,
-    });
-
-    if (error) {
-      alert(error.message);
-    }
-
-    if (!error) {
-      await signIn.finalize({
-        navigate: ({ decorateUrl }) => {
-          const url = decorateUrl("/");
-          router.replace(url as any);
-        },
+    try {
+      const { error } = await signIn.password({
+        emailAddress: email,
+        password,
       });
+
+      if (error) {
+        alert(error.message);
+      }
+
+      if (!error) {
+        await signIn.finalize({
+          navigate: ({ decorateUrl }) => {
+            const url = decorateUrl("/");
+            router.replace(url as any);
+          },
+        });
+      }
+    } catch (error: any) {
+      alert(error.message || "Signed In failed!");
     }
   };
 
@@ -107,6 +112,10 @@ export default function SignIn() {
           ) : (
             <Text className="text-white font-bold">Sign In</Text>
           )}
+        </TouchableOpacity>
+
+        <TouchableOpacity onPress={() => signOut()}>
+          <Text>Logout</Text>
         </TouchableOpacity>
 
         <View className="flex-row justify-center">

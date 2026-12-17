@@ -1,4 +1,4 @@
-import { useAuth } from "@clerk/react";
+import { useAuth } from "@clerk/expo";
 import { Redirect, Slot } from "expo-router";
 
 export default function RootLayout() {

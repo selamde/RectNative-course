@@ -56,7 +56,7 @@ export default function SignUp() {
     if (signUp.status === "complete") {
       await signUp.finalize({
         navigate: ({ decorateUrl }) => {
-          const url = decodeURI("/");
+          const url = decorateUrl("/");
           router.replace(url as any);
         },
       });
