@@ -6,7 +6,9 @@ export default function RootLayout() {
 
   if (!isLoaded) return null;
 
-  if (isLoaded && !isSignedIn) return <Redirect href={"/sign-up"} />;
+  console.log({ isLoaded, isSignedIn });
+
+  if (!isSignedIn) return <Redirect href={"/sign-up"} />;
 
   return <Slot />;
 }
