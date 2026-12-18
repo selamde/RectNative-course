@@ -42,9 +42,10 @@ export default function SignIn() {
 
       if (error) {
         alert(error.message);
+        return;
       }
 
-      if (!error) {
+      if (signIn.status === "complete") {
         await signIn.finalize({
           navigate: ({ decorateUrl }) => {
             const url = decorateUrl("/");
