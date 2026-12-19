@@ -7,7 +7,7 @@ export default function index() {
   if (!isLoaded) return null;
 
   if (isSignedIn) {
-    return <Redirect href="/home" />;
+    return <Redirect href="/(root)/(tabs)" />;
   }
 
   return <Redirect href="/sign-up" />;
