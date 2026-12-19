@@ -7,7 +7,7 @@ export default function AuthLayout() {
   if (!isLoaded) return null;
 
   if (isSignedIn) {
-    return <Redirect href={"/"} />;
+    return <Redirect href={"/(root)/(tabs)"} />;
   }
 
   return <Stack screenOptions={{ headerShown: false }} />;

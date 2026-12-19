@@ -46,12 +46,16 @@ export default function SignIn() {
       }
 
       if (signIn.status === "complete") {
-        await signIn.finalize({
+        const { error: finalizeError } = await signIn.finalize({
           navigate: ({ decorateUrl }) => {
             const url = decorateUrl("/");
             router.replace(url as any);
           },
         });
+        if (finalizeError) {
+          alert(finalizeError.message);
+          return;
+        }
       }
     } catch (error: any) {
       alert(error.message || "Signed In failed!");

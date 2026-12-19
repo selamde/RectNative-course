@@ -26,9 +26,9 @@ export default function SignUp() {
 
   const loading = fetchStatus === "fetching";
 
-  if (signUp.status === "complete" || isSignedIn) {
-    return null;
-  }
+  // if (signUp.status === "complete" || isSignedIn) {
+  //   return null;
+  // }
 
   const onSignupPress = async () => {
     const { error } = await signUp.password({
@@ -44,22 +44,37 @@ export default function SignUp() {
     }
 
     if (!error) {
-      await signUp.verifications.sendEmailCode();
+      const { error: verificationError } =
+        await signUp.verifications.sendEmailCode();
+
+      if (verificationError) {
+        alert(verificationError.message);
+        return;
+      }
     }
   };
 
   const onVerifyPress = async () => {
-    await signUp.verifications.verifyEmailCode({
+    const { error } = await signUp.verifications.verifyEmailCode({
       code,
     });
 
+    if (error) {
+      alert(error.message);
+      return;
+    }
+
     if (signUp.status === "complete") {
-      await signUp.finalize({
+      const { error: finalizeError } = await signUp.finalize({
         navigate: ({ decorateUrl }) => {
           const url = decorateUrl("/");
           router.replace(url as any);
         },
       });
+      if (finalizeError) {
+        alert(finalizeError.message);
+        return;
+      }
     }
   };
 

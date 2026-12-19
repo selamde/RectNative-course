@@ -10,5 +10,5 @@ export default function index() {
     return <Redirect href="/(root)/(tabs)" />;
   }
 
-  return <Redirect href="/sign-up" />;
+  return <Redirect href="/(auth)/sign-up" />;
 }
