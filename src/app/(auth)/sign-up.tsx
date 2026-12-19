@@ -26,9 +26,9 @@ export default function SignUp() {
 
   const loading = fetchStatus === "fetching";
 
-  // if (signUp.status === "complete" || isSignedIn) {
-  //   return null;
-  // }
+  if (signUp.status === "complete" || isSignedIn) {
+    return null;
+  }
 
   const onSignupPress = async () => {
     const { error } = await signUp.password({

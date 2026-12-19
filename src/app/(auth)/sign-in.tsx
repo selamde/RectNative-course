@@ -23,16 +23,6 @@ export default function SignIn() {
 
   const loading = fetchStatus === "fetching";
 
-  // useEffect(() => {
-  //   if (isLoaded && isSignedIn) {
-  //     router.replace("/");
-  //   }
-  // }, [isLoaded, isSignedIn, router]);
-
-  // if (isLoaded || isSignedIn) {
-  //   return null;
-  // }
-
   const onSignInPress = async () => {
     try {
       const { error } = await signIn.password({
@@ -54,6 +44,7 @@ export default function SignIn() {
         });
         if (finalizeError) {
           alert(finalizeError.message);
+          console.log(finalizeError.message);
           return;
         }
       }

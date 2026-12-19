@@ -6,8 +6,13 @@ export default function AuthLayout() {
 
   if (!isLoaded) return null;
 
+  console.log("========== CLERK AUTH ==========");
+  console.log("isLoaded:", isLoaded);
+  console.log("isSignedIn:", isSignedIn);
+  console.log("================================");
+
   if (isSignedIn) {
-    return <Redirect href={"/(root)/(tabs)"} />;
+    return <Redirect href={"/"} />;
   }
 
   return <Stack screenOptions={{ headerShown: false }} />;

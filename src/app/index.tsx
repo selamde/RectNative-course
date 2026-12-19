@@ -6,9 +6,17 @@ export default function index() {
 
   if (!isLoaded) return null;
 
-  if (isSignedIn) {
-    return <Redirect href="/(root)/(tabs)" />;
-  }
+  // if (isLoaded && isSignedIn) {
+  //   return <Redirect href="/(root)/(tabs)" />;
+  // }
 
-  return <Redirect href="/(auth)/sign-up" />;
+  // if (isLoaded && !isSignedIn) {
+  //   return <Redirect href="/sign-in" />;
+  // }
+
+  return isSignedIn ? (
+    <Redirect href={"/(root)/(tabs)"} />
+  ) : (
+    <Redirect href={"/(auth)/sign-up"} />
+  );
 }
