@@ -1,4 +1,4 @@
-import { useAuth, useClerk, useSignIn } from "@clerk/expo";
+import { useSignIn } from "@clerk/expo";
 import { Link, useRouter } from "expo-router";
 import { useState } from "react";
 import {
@@ -13,13 +13,13 @@ import {
 
 export default function SignIn() {
   const { signIn, errors, fetchStatus } = useSignIn();
-  const { isSignedIn, isLoaded } = useAuth();
-  const { signOut } = useClerk();
+  // const { isSignedIn, isLoaded } = useAuth();
 
   const router = useRouter();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [code, setCode] = useState("");
 
   const loading = fetchStatus === "fetching";
 
@@ -37,7 +37,12 @@ export default function SignIn() {
 
       if (signIn.status === "complete") {
         const { error: finalizeError } = await signIn.finalize({
-          navigate: ({ decorateUrl }) => {
+          navigate: ({ session, decorateUrl }) => {
+            if (session?.currentTask) {
+              console.log(session?.currentTask);
+              return;
+            }
+
             const url = decorateUrl("/");
             router.replace(url as any);
           },
@@ -47,11 +52,106 @@ export default function SignIn() {
           console.log(finalizeError.message);
           return;
         }
+      } else if (signIn.status === "needs_second_factor") {
+        //incase we added a phone
+        await signIn.mfa.sendPhoneCode();
+      } else if (signIn.status === "needs_client_trust") {
+        //if we are signin with another device
+        const emailCodeFactor = signIn.supportedSecondFactors.find(
+          (factor) => factor.strategy === "email_code",
+        );
+
+        if (emailCodeFactor) {
+          signIn.mfa.sendEmailCode();
+        } else {
+          console.error("Sign-In atempt not complete!");
+        }
       }
     } catch (error: any) {
       alert(error.message || "Signed In failed!");
     }
   };
+
+  const onVerifyPress = async () => {
+    const { error } = await signIn.mfa.verifyEmailCode({
+      code,
+    });
+
+    if (error) {
+      alert(error.message);
+      return;
+    }
+
+    if (signIn.status === "complete") {
+      const { error: finalizeError } = await signIn.finalize({
+        navigate: ({ session, decorateUrl }) => {
+          if (session?.currentTask) {
+            console.log(session?.currentTask);
+            return;
+          }
+
+          const url = decorateUrl("/");
+          router.replace(url as any);
+        },
+      });
+      if (finalizeError) {
+        alert(finalizeError.message);
+        return;
+      }
+    }
+  };
+
+  if (signIn.status === "needs_client_trust") {
+    return (
+      <View className="flex-1 justify-center px-6 py-12">
+        <Image
+          source={require("../../../assets/images/ecribb.png")}
+          className="w-32 h-20 mb-8"
+          // resizeMode="contain"
+        />
+        <Text className="font-extrabold text-3xl text-gray-800 mg-2">
+          Verify your Account{" "}
+        </Text>
+        <Text className="text-gray-500 mb-8">
+          We have sent a verification code to {email}
+        </Text>
+        <View className="flex-row mb-4 gap-3 ">
+          <TextInput
+            className="flex-1 border border-gray-300 rounded-xl px-4 py-3 mb-4"
+            placeholder="Enter Verification Code"
+            placeholderTextColor="#9CA3AF"
+            keyboardType="number-pad"
+            value={code}
+            onChangeText={setCode}
+          />
+          {errors.fields.code && (
+            <Text className="text-red-500 mb-4">
+              {errors.fields.code.message}
+            </Text>
+          )}
+        </View>
+        <TouchableOpacity
+          onPress={onVerifyPress}
+          disabled={loading}
+          className="bg-blue-500 py-4 rounded-xl items-center mb-4"
+        >
+          {loading ? (
+            <ActivityIndicator color="white" />
+          ) : (
+            <Text className="text-white font-bold">Verify</Text>
+          )}
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          onPress={() => signIn.mfa.sendEmailCode()}
+          disabled={loading}
+          className="bg-blue-500 py-4 rounded-xl items-center mb-4"
+        >
+          <Text className="text-blue-400 font-bold">New code</Text>
+        </TouchableOpacity>
+      </View>
+    );
+  }
 
   return (
     <ScrollView
@@ -108,10 +208,6 @@ export default function SignIn() {
           ) : (
             <Text className="text-white font-bold">Sign In</Text>
           )}
-        </TouchableOpacity>
-
-        <TouchableOpacity onPress={() => signOut()}>
-          <Text>Logout</Text>
         </TouchableOpacity>
 
         <View className="flex-row justify-center">
